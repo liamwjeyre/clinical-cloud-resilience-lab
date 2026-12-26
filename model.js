@@ -1,5 +1,8 @@
 /* Clinical Cloud Resilience Lab — independent, fictional architecture model. */
-(function(root,factory){const v=factory();if(typeof module==='object'&&module.exports)module.exports=v;else root.ClinicalModel=v;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+(function(root,factory){const v=factory();
+  if(typeof module==='object'&&module.exports)module.exports=v;
+  else root.ClinicalModel=v;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
 const BRIEF={budget:10250,peak:6,dbGB:900,archiveGB:74000,availability:99.9,capacity:14,prior:{cost:9277,clear:2,requirements:7,findings:24,restoreH:123.3,backupH:24,dbGB:200,instances:1}};
 const DEFAULT={budget:10250,peak:6,dbGB:1200,archiveGB:77000,portalBase:2,portalMax:12,pacsPeak:7,lagMin:15,backupMin:30,failoverMin:25,pacsRestoreMin:30,priceMultiplier:1,opsMultiplier:1,dualSite:true,waf:true,mfa:true,pim:true,review:true,encryption:true,keys:true,privateNet:true,egress:true,immutable:true,monitor:true,cover:true,restoreDrill:true,separation:true,vendorGate:true,autoscale:true,retention:true};
@@ -45,7 +48,9 @@ function cost(c){const peakHours=26, monthHours=730;
  ['Observability',c.monitor?280:80,'Illustrative allowance'],
  ['Recovery exercises',c.restoreDrill?120:0,'Illustrative monthly reserve']
  ].map(([label,amount,note])=>({label,amount:amount*c.priceMultiplier,note}));
- const base=items.reduce((a,b)=>a+b.amount,0); items.push({label:'Contingency (10%)',amount:base*.10,note:'10% of recurring estimate'}); const total=base*1.10;
+ const base=items.reduce((a,b)=>a+b.amount,0);
+ items.push({label:'Contingency (10%)',amount:base*.10,note:'10% of recurring estimate'});
+ const total=base*1.10;
  return {items,total,headroom:c.budget-total,used:total/c.budget*100};}
 function assess(c=DEFAULT){const costs=cost(c);const ops=10.5*c.opsMultiplier;const portalNeed=c.portalBase*c.peak;
  const q=(id,pillar,title,pass,proof,gate)=>({id,pillar,title,pass:!!pass,proof,gate});
@@ -84,8 +89,14 @@ function assess(c=DEFAULT){const costs=cost(c);const ops=10.5*c.opsMultiplier;co
  q('C06','Requirements','Recurring budget ≤ €10,250',costs.total<=c.budget&&costs.total<=BRIEF.budget,'Bottom-up estimate with contingency; original tariff model unavailable','Procurement quotation and committed capacity.'),
  q('C07','Requirements','99.9% portal availability planning',c.dualSite&&c.cover&&c.monitor&&c.failoverMin<=43.2&&c.restoreDrill,'30-day month has 43.2 minutes downtime; 730h average has 43.8 minutes','Measure actual SLI/SLO; one event can consume error budget.')
  ];
- const pillars=['Security','Reliability','Performance','Cost','Operations','Sustainability'].map(name=>{let related=checks.filter(x=>x.pillar===name);let pass=related.length?related.every(x=>x.pass):name==='Cost'?requirements[5].pass:c.autoscale&&c.retention&&c.portalBase<=4&&c.portalMax<=Math.max(12,c.portalBase*c.peak*1.5);if(name==='Reliability')pass=pass&&c.dualSite&&c.immutable&&c.restoreDrill&&c.failoverMin<=240;if(name==='Operations')pass=pass&&requirements[6].pass;return {name,pass,passed:related.filter(x=>x.pass).length,total:related.length};});
- return {costs,ops,portalNeed,checks,requirements,pillars,passed:checks.filter(x=>x.pass).length,reqPassed:requirements.filter(x=>x.pass).length,pillarPassed:pillars.filter(x=>x.pass).length,availabilityBudget:30*24*60*(1-BRIEF.availability/100)};}
+ const pillars=['Security','Reliability','Performance','Cost','Operations','Sustainability'].map(name=>{let related=checks.filter(x=>x.pillar===name);
+   let pass=related.length?related.every(x=>x.pass):name==='Cost'?requirements[5].pass:c.autoscale&&c.retention&&c.portalBase<=4&&c.portalMax<=Math.max(12,c.portalBase*c.peak*1.5);
+   if(name==='Reliability')pass=pass&&c.dualSite&&c.immutable&&c.restoreDrill&&c.failoverMin<=240;
+   if(name==='Operations')pass=pass&&requirements[6].pass;
+   return {name,pass,passed:related.filter(x=>x.pass).length,total:related.length};
+ });
+ return {costs,ops,portalNeed,checks,requirements,pillars,passed:checks.filter(x=>x.pass).length,reqPassed:requirements.filter(x=>x.pass).length,pillarPassed:pillars.filter(x=>x.pass).length,availabilityBudget:30*24*60*(1-BRIEF.availability/100)};
+ }
 function scenario(id,c=DEFAULT){let a=assess(c);const check=keys=>keys.every(k=>a.checks.find(x=>x.id===k)?.pass);
  const result=(title,pass,steps,limit)=>({title,pass,steps,limit});
  switch(id){
