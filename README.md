@@ -4,6 +4,20 @@
 
 An independent, AI-assisted portfolio redesign by Liam Worthington-Eyre, based on a supplied fictional healthcare cloud architecture exercise. It demonstrates enterprise transformation planning, architectural trade-offs, security controls, recovery objectives, financial modelling, clinical dependency management and governance. It is not the original submitted assessment or an official reassessment.
 
+## Personal project case study
+
+[Read the full case study](https://liamwjeyre.github.io/clinical-cloud-resilience-lab/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/clinical-cloud-resilience-lab/)
+
+**Transform a critical service without losing sight of its dependencies.**
+
+- **Business problem:** The fictional healthcare exercise involves a large imaging archive, a fixed-address clinical receiver, legacy dependencies, a sixfold demand peak and a defined budget/location constraint. An architecture may meet basic stated requirements yet fall short when tested against resilience and operational assumptions.
+- **Experience informing the design:** My enterprise support and operational leadership background informs my focus on service continuity, escalation, accountability and the impact that changes can have on users. My digital transformation studies and the supplied fictional cloud exercise provided the foundation for this independent redesign. It does not claim professional clinical cloud delivery, an official academic reassessment or a grade.
+- **Solution decision:** I prioritised explicit failure domains, local dependency continuity, a warm recovery design, secure backups, clinical downtime procedures and transparent cost sensitivity rather than assuming a cloud migration guarantees resilience. The provider-neutral model exposes procurement and compatibility assumptions and tests how loss of a control or increased costs affects the outcome.
+- **Enterprise implementation proposal:** Confirm clinical dependencies, authorised data-location constraints, contractual requirements, vendor compatibility and independently scoped recovery objectives. Validate two independent failure domains, compatible replication, equipment, backup/restore and real provider quotations; obtain appropriate clinical, technical and security reviews. Pre-seed data, rehearse rollback and downtime workflows, run representative load and fault exercises and migrate in stages only when acceptance gates are met.
+- **Success measures:** Recovery objectives, Service availability, Operational assurance, Cost resilience.
+
+**Prototype evidence (not production results):** Under the redesigned model's default assumptions, all 24 independent remediation rules, seven reconstructed constraints and six modelled pillars pass. The model estimates €10,061.55/month against a fictional €10,250 cap. These are reproducible model outputs—not an official grade, actual provider pricing, validated availability, compliance or deployment.
+
 ## Problem and design outcome
 
 The exercise describes a fictional Irish clinical provider with a fixed-address PACS imaging receiver, a 74 TB diagnostic image archive, 900 GB patient database, and a legacy clinical portal. Referral peaks can be six times normal demand. The portal has a 99.9% monthly availability objective. Patient records must stay in Ireland under the case contract; other information is subject to separate constraints. Budget: €10,250 monthly.
